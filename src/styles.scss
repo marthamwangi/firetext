@@ -1,7 +1,7 @@
 @use "@angular/material" as mat;
 @include mat.core();
 
-$firetext-typography: mat.m2-define-typography-config($font-family: '"Poppins", "Work Sans", sans-serif'
+$firetext-typography: mat.m2-define-typography-config($font-family: '"Poppins" , sans-serif'
   );
 
 // Custom Lilac Palette for the Primary color

@@ -32,23 +32,20 @@
 
   .message-page-content-header-title{
     font-size: 2rem;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--light-primary-text);
   }
 
   button {
-      color: var(--primary);
-
-      &:hover {
-        background-color: var(--accent);
-        color: var(--light-primary-text);
-      }
+      color: var(--light-primary-text);
+      font-weight: 600;
     }
 
   .message-page-content-header-buttons {
     display: flex;
     gap: 1rem;
     margin-bottom: 1rem;
+    justify-content: flex-end;
+    align-items: center;
   }
-
 }

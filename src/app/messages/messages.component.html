@@ -7,15 +7,15 @@
   <div class="message-page-bottom">
   <div class="message-page-content">
     <div class="message-page-content-header">
-      <h1 class="message-page-content-header-title">Messages</h1>
+      <div class="message-page-content-header-title">Messages</div>
     </div>
 
     <div class="message-page-content-header-buttons">
-      <button matButton="elevated" (click)="deleteAllMessages()">Delete All
-        <mat-icon color="white">delete</mat-icon>
-      </button>
-      <button matButton="elevated" (click)="openMessageDialog()">New Message
+      <button matButton="elevated" color="accent" (click)="openMessageDialog()">New Message
         <mat-icon color="white">add</mat-icon>
+      </button>
+      <button matButton="elevated" color="accent" (click)="deleteAllMessages()">Delete All
+        <mat-icon color="white">delete</mat-icon>
       </button>
     </div>
     <table mat-table [dataSource]="messagesDataSource" class="mat-elevation-z8">
