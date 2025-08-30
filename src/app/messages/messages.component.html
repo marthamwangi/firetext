@@ -1,0 +1,52 @@
+<div class="message-page">
+  <div class="message-page-top">
+    <div class="img-wrapper">
+      <img class="bg-img" src="send-message.svg" alt="">
+    </div>
+  </div>
+  <div class="message-page-bottom">
+  <div class="message-page-content">
+    <div class="message-page-content-header">
+      <h1 class="message-page-content-header-title">Messages</h1>
+    </div>
+
+    <div class="message-page-content-header-buttons">
+      <button matButton="elevated" (click)="deleteAllMessages()">Delete All
+        <mat-icon color="white">delete</mat-icon>
+      </button>
+      <button matButton="elevated" (click)="openMessageDialog()">New Message
+        <mat-icon color="white">add</mat-icon>
+      </button>
+    </div>
+    <table mat-table [dataSource]="messagesDataSource" class="mat-elevation-z8">
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef> ID </th>
+        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+      </ng-container>
+
+      <!-- Email Column -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef> Email </th>
+        <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+      </ng-container>
+
+      <!-- Message Column -->
+      <ng-container matColumnDef="message">
+        <th mat-header-cell *matHeaderCellDef> Message </th>
+        <td mat-cell *matCellDef="let element"> {{element.message | slice:0:100}}{{element.message.length > 100 ? '...'
+          : ''}} </td>
+      </ng-container>
+
+      <!-- Date Column -->
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef> Date </th>
+        <td mat-cell *matCellDef="let element"> {{element.date | date}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>
+</div>

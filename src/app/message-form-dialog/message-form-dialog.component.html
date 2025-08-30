@@ -1,0 +1,40 @@
+<mat-dialog-content class="message-form" [formGroup]="messageForm">
+    <div class="dialog-content">
+      <div class="dialog-content-header">
+        <div>
+          <h1 class="message-title">Contact Us</h1>
+          <p class="message-subtitle">Please type your message below, and we will get back to you.</p>
+        </div>
+        <button mat-button class="btn-cancel" (click)="onClose()">
+          <mat-icon>close</mat-icon>
+        </button>
+        </div>
+      <mat-form-field appearance="outline" class="form-group ">
+        <mat-label class="form-label">Email</mat-label>
+        <input matInput formControlName="email" required type="email" placeholder="Enter your email" maxlength="100">
+        @if(messageForm.get('email')?.hasError('required')) {
+          <mat-error>
+            Email is required
+          </mat-error>
+        }
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline" class="form-group">
+        <mat-label>Message</mat-label>
+        <textarea matInput formControlName="message" rows="5" required></textarea>
+        @if(messageForm.get('message')?.hasError('required')) {
+          <mat-error>
+            Message is required
+          </mat-error>
+        }
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" [disabled]="messageForm.invalid" (click)="onSubmit()">
+      <span>Send</span>
+      <mat-icon color="white">send</mat-icon>
+    </button>
+  </mat-dialog-actions>
+  

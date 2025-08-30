@@ -1,0 +1,53 @@
+.message-form {
+    padding: 1.5rem;
+}
+
+.dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.dialog-content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.btn-cancel {
+    mat-icon {
+        font-size: 1.5rem;
+        color: var(--dark-primary-text);
+    }
+}
+
+.message-title {
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.message-subtitle {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--dark-primary-text);
+}
+
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+
+    .form-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--dark-primary-text);
+        margin-bottom: .75rem;
+    }
+}
+
+button {
+    flex-direction: row-reverse;
+    gap: 1rem;
+}

@@ -1,0 +1,54 @@
+.message-page {
+  position: relative;
+  .message-page-top {
+    height: 50vh;
+    background: var(--primary);
+    overflow: hidden;
+    .img-wrapper {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      .bg-img {
+        position: absolute;
+        top: 30px;
+        right: -50px;
+        object-fit: contain;
+        height: 100%;
+        width: 100%;
+        border-bottom-left-radius: 30px;
+      }
+    }
+  }
+
+  .message-page-bottom {
+    margin-top: -250px;
+    padding: 0 2rem;
+  }
+  .message-page-content-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .message-page-content-header-title{
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--light-primary-text);
+  }
+
+  button {
+      color: var(--primary);
+
+      &:hover {
+        background-color: var(--accent);
+        color: var(--light-primary-text);
+      }
+    }
+
+  .message-page-content-header-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+}

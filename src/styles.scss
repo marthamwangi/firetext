@@ -1,4 +1,95 @@
-/* You can add global styles to this file, and also import other style files */
+@use "@angular/material" as mat;
+@include mat.core();
+
+$firetext-typography: mat.m2-define-typography-config($font-family: '"Poppins", "Work Sans", sans-serif'
+  );
+
+// Custom Lilac Palette for the Primary color
+$lilac-palette: (
+  50: #f4f0f7,
+  100: #e5d8ec,
+  200: #d4bbe0,
+  300: #c29ed4,
+  400: #b588cb,
+  500: #a973c3,
+  600: #a164bb,
+  700: #9752b0,
+  800: #8d40a5,
+  900: #7c2494,
+  A100: #ffffff,
+  A200: #f2e2ff,
+  A400: #d6b8ff,
+  A700: #cf9fff,
+  contrast: (
+    50: #000,
+    100: #000,
+    200: #000,
+    300: #000,
+    400: #fff,
+    500: #fff,
+    600: #fff,
+    700: #fff,
+    800: #fff,
+    900: #fff,
+    A100: #000,
+    A200: #000,
+    A400: #000,
+    A700: #000,
+  )
+);
+
+// Custom Sage Palette for the Accent color
+$sage-palette: (
+  50: #f5f8f2,
+  100: #e5eadc,
+  200: #d2dbcb,
+  300: #bdcda3,
+  400: #afc093,
+  500: #9fb483,
+  600: #93ac79,
+  700: #84a26d,
+  800: #759862,
+  900: #628751,
+  A100: #ffffff,
+  A200: #ecf8e0,
+  A400: #d5ebc9,
+  A700: #c9e0b2,
+  contrast: (50: #000,
+    100: #000,
+    200: #000,
+    300: #000,
+    400: #000,
+    500: #000,
+    600: #000,
+    700: #000,
+    800: #000,
+    900: #fff,
+    A100: #000,
+    A200: #000,
+    A400: #000,
+    A700: #000)
+);
+
+$primary: mat.m2-define-palette($lilac-palette, 700);
+
+$accent: mat.m2-define-palette($sage-palette, 500);
+
+$theme: mat.m2-define-light-theme((color: (primary: $primary,
+        accent: $accent ),
+      typography: $firetext-typography,
+      density: 0));
+
+@include mat.all-component-themes($theme);
+
+$dark-primary-text: rgba(#212121, 1);
+
+:root {
+    --primary: #{mat.m2-get-color-from-palette($lilac-palette, 700)};
+    --accent: #{mat.m2-get-color-from-palette($sage-palette, 500)};
+    --warn: #{mat.m2-get-color-from-palette(mat.$red-palette, 500)};
+    --dark-primary-text: #212121;
+    --light-primary-text: #fff;
+}
 
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body { margin: 0;}

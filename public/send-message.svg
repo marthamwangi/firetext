@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="137" viewBox="0 0 352 137" fill="none">
+<g opacity="0.3">
+<path d="M350.598 1L90 29.151L159.171 75.3991L228.342 136.125L350.598 1Z" fill="white" stroke="white"/>
+<path d="M144.693 65.7473L137.052 134.918L174.453 87.8659L351 1L144.693 65.7473Z" fill="#E5E9EA" stroke="#E5E9EA"/>
+<path d="M136.248 134.918L196.974 109.18L174.453 88.6703L136.248 134.918Z" fill= "var(--fill-color, #D6D5DA)" stroke= "var(--stroke-color, #D6D5DA)"/>
+</g>
+<g opacity="0.2">
+<path d="M84.9286 87L2 95.9583L24.0119 110.676L46.0238 130L84.9286 87Z" fill="white" stroke="white"/>
+<path d="M19.4048 107.604L16.9732 129.616L28.875 114.643L85.0566 87L19.4048 107.604Z" fill="#E5E9EA" stroke="#E5E9EA"/>
+<path d="M16.7173 129.616L36.0417 121.426L28.875 114.899L16.7173 129.616Z" fill= "var(--fill-color, #D6D5DA)" stroke= "var(--stroke-color, #D6D5DA)"/>
+</g>
+<g opacity="0.1">
+<path d="M59.3571 29L15 33.7917L26.7738 41.6637L38.5476 52L59.3571 29Z" fill="white" stroke="white"/>
+<path d="M24.3095 40.0208L23.0089 51.7946L29.375 43.7857L59.4256 29L24.3095 40.0208Z" fill="#E5E9EA" stroke="#E5E9EA"/>
+<path d="M22.872 51.7946L33.2083 47.4137L29.375 43.9226L22.872 51.7946Z" fill= "var(--fill-color, #D6D5DA)" stroke= "var(--stroke-color, #D6D5DA)"/>
+</g>
+</svg>
