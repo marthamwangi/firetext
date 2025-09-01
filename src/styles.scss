@@ -1,4 +1,5 @@
 @use "@angular/material" as mat;
+@use "@angular/cdk" as cdk;
 @include mat.core();
 
 $firetext-typography: mat.m2-define-typography-config($font-family: '"Poppins" , sans-serif'
@@ -93,3 +94,17 @@ $dark-primary-text: rgba(#212121, 1);
 
 html, body { height: 100%; }
 body { margin: 0;}
+
+
+.spinner-container {
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 0;
+  left: 0;
+  background: cdk.$overlay-backdrop-color;
+  z-index: 2000;
+}

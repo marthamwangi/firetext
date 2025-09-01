@@ -1,11 +1,15 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MessageFormDialog } from '../message-form-dialog/message-form-dialog.component';
 import { MatTableModule } from '@angular/material/table';
 import { DatePipe, SlicePipe } from '@angular/common';
-import { toObservable } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { filter, tap } from 'rxjs/operators';
+import { Store } from '@ngrx/store';
+import { MessagesActions } from '../store/action-types';
+import { selectMessagesList, AppState } from '../store/messages/messages.selector';
+import { MessageFormDialog } from '../message-form-dialog/message-form-dialog.component';
+import { ConfirmationDialogComponent } from '../shared/components/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-messages',
@@ -15,52 +19,59 @@ import { MatButtonModule } from '@angular/material/button';
     DatePipe,
     SlicePipe,
     MatIconModule,
-    MatButtonModule
+    MatButtonModule,
   ],
   templateUrl: './messages.component.html',
   styleUrl: './messages.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Messages {
-  messages = signal([
-    {
-      id: '1',
-      email: 'test1@example.com',
-      message: 'This is the first test message. It is a bit longer to test the trimming functionality in the table. Let\'s make it even longer to ensure it goes beyond 100 characters.',
-      date: new Date('2023-10-26T10:00:00Z'),
-    },
-    {
-      id: '2',
-      email: 'test2@example.com',
-      message: 'This is the second test message.',
-      date: new Date('2023-10-26T10:05:00Z'),
-    },
-    {
-      id: '3',
-      email: 'test3@example.com',
-      message: 'A short message.',
-      date: new Date('2023-10-26T10:10:00Z'),
-    },
-  ]);
-  messagesDataSource = toObservable(this.messages);
+export class Messages implements OnInit {
+  private dialog = inject(MatDialog);
+  private store = inject(Store<AppState>);
+
+  messages$ = this.store.select(selectMessagesList);
 
   displayedColumns: string[] = ['id', 'email', 'message', 'date'];
 
-  constructor(public dialog: MatDialog) { }
+  ngOnInit(): void {
+    this.store.dispatch(MessagesActions.loadMessagesRequest());
+
+  }
 
   openMessageDialog(): void {
     const dialogRef = this.dialog.open(MessageFormDialog, {
       width: '40%',
     });
+
+    dialogRef.afterClosed().pipe(
+      filter(result => !!result),
+      tap(result => {
+        this.store.dispatch(
+          MessagesActions.addMessageRequest({
+            message: {
+              message: result.message,
+              email: result.email,
+            },
+          })
+        );
+      })
+    ).subscribe();
   }
 
   deleteAllMessages(): void {
-    //confirm the user wants to delete all messages
-    const confirm = window.confirm('Are you sure you want to delete all messages?');
-    if (!confirm) {
-      return;
-    }
-    this.messages.set([]);
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '300px',
+      data: {
+        title: 'Delete All Messages',
+        message: 'Are you sure you want to delete all messages?',
+      },
+    });
+
+    dialogRef.afterClosed().pipe(
+      filter(result => result)
+    ).subscribe(() => {
+      this.store.dispatch(MessagesActions.deleteAllMessagesRequest());
+    });
   }
 }
