@@ -15,6 +15,12 @@ export const initialState: MessagesState = {
 export const messagesReducer = createReducer(
   initialState,
   on(addMessageSuccess, (state, { message, success }) => ({ ...state, messages: [...state.messages, message], isLoading: success })),
-  on(loadMessagesSuccess, (state, { messages }) => ({ ...state, messages, isLoading: false })),
+  on(loadMessagesSuccess, (state, { messages }) => {
+    const updatedMessages = messages.map(message => ({
+      ...message,
+      date: message.date.seconds * 1000
+    }));
+    return { ...state, messages: updatedMessages, isLoading: false };
+  }),  
   on(loadMessagesFailure, (state, { error }) => ({ ...state, error, isLoading: false })),
 );

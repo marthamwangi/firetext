@@ -34,6 +34,7 @@
     font-size: 2rem;
     font-weight: 700;
     color: var(--light-primary-text);
+    font-family: 'Poppins', sans-serif;
   }
 
   button {
@@ -52,4 +53,12 @@
   th{
     font-weight: 600;
   }
+}
+
+.paginator {
+  margin-top: 2rem;
+  padding: 1rem;
+  font-weight: 600;
+  font-size: .875rem;
+  border: 1px solid var(--light-primary-text);
 }

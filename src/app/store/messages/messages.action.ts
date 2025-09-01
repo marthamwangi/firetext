@@ -29,11 +29,3 @@ export const addMessageRequest = createAction(
     "[Messages] Load Messages Failure",
     props<{error:string}>()
   );
-
-  export const deleteAllMessagesRequest = createAction(
-    "[Messages] Delete All Messages Request"
-  );
-
-  export const deleteAllMessagesSuccess = createAction(
-    "[Messages] Delete All Messages Success"
-  );

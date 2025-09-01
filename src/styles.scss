@@ -108,3 +108,13 @@ body { margin: 0;}
   background: cdk.$overlay-backdrop-color;
   z-index: 2000;
 }
+
+.success-snackbar {
+  background: var(--accent);
+  color: white;
+}
+
+.error-snackbar {
+  background: var(--warn); 
+  color: white;
+}

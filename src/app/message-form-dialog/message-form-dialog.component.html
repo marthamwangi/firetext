@@ -27,11 +27,6 @@
             Message is required
           </mat-error>
         }
-        @if(messageForm.get('message')?.hasError('maxlength')) {
-          <mat-error>
-            Message must be less than 100 characters
-          </mat-error>
-        }
       </mat-form-field>
     </div>
   </mat-dialog-content>

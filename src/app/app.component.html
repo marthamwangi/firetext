@@ -1,6 +1,9 @@
-<mat-toolbar color="primary">
-  <span>{{ title() }}</span>
-  <span class="spacer"></span>
+<mat-toolbar color="primary" class="mat-toolbar">
+  <div class="title">{{ title() }}</div>
+  <div class="spacer">
+    <a mat-button routerLink="/">Home</a>
+    <a mat-button routerLink="/messages">Messages</a>
+  </div>
 </mat-toolbar>
 <app-loading></app-loading>
 <router-outlet />

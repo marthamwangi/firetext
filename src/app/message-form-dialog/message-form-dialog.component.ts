@@ -27,7 +27,7 @@ export class MessageFormDialog {
 
   messageForm: FormGroup = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
-    message: ['', [Validators.required, Validators.maxLength(100)]],
+    message: ['', Validators.required],
   });
 
   onSubmit(): void {

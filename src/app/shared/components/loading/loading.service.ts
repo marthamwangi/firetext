@@ -1,6 +1,5 @@
 import {Injectable} from '@angular/core';
 import {BehaviorSubject, Observable, of} from 'rxjs';
-import {delay, finalize, switchMap, tap} from 'rxjs/operators';
 
 
 @Injectable({

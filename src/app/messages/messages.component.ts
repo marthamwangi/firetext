@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, inject, OnInit, ViewChild } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { DatePipe, SlicePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,8 +9,10 @@ import { Store } from '@ngrx/store';
 import { MessagesActions } from '../store/action-types';
 import { selectMessagesList, AppState } from '../store/messages/messages.selector';
 import { MessageFormDialog } from '../message-form-dialog/message-form-dialog.component';
-import { ConfirmationDialogComponent } from '../shared/components/confirmation-dialog/confirmation-dialog.component';
-
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { Email } from '../models/messages/email.model';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Actions, ofType } from '@ngrx/effects';
 @Component({
   selector: 'app-messages',
   imports: [
@@ -20,23 +22,52 @@ import { ConfirmationDialogComponent } from '../shared/components/confirmation-d
     SlicePipe,
     MatIconModule,
     MatButtonModule,
+    MatPaginatorModule,
   ],
   templateUrl: './messages.component.html',
   styleUrl: './messages.component.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Messages implements OnInit {
+export class Messages implements OnInit, AfterViewInit {
+  private snackBar = inject(MatSnackBar);
   private dialog = inject(MatDialog);
   private store = inject(Store<AppState>);
+  private actions$ = inject(Actions);
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
 
-  messages$ = this.store.select(selectMessagesList);
+  dataSource = new MatTableDataSource<Email>();
 
   displayedColumns: string[] = ['id', 'email', 'message', 'date'];
 
   ngOnInit(): void {
     this.store.dispatch(MessagesActions.loadMessagesRequest());
 
+    this.store.select(selectMessagesList).subscribe(messages => {
+      this.dataSource.data = messages;
+    });
+
+    this.actions$.pipe(
+      ofType(MessagesActions.addMessageSuccess)
+    ).subscribe(() => {
+      this.snackBar.open('Message added successfully!', 'Dismiss', {
+        duration: 3000,
+        panelClass: ['success-snackbar']
+      });
+    });
+
+    this.actions$.pipe(
+      ofType(MessagesActions.addMessageFailure)
+    ).subscribe(() => {
+      this.snackBar.open('Failed to add message.', 'Dismiss', {
+        duration: 3000,
+        panelClass: ['error-snackbar']
+      });
+    });
+  }
+
+  ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator;
   }
 
   openMessageDialog(): void {
@@ -57,21 +88,5 @@ export class Messages implements OnInit {
         );
       })
     ).subscribe();
-  }
-
-  deleteAllMessages(): void {
-    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
-      width: '300px',
-      data: {
-        title: 'Delete All Messages',
-        message: 'Are you sure you want to delete all messages?',
-      },
-    });
-
-    dialogRef.afterClosed().pipe(
-      filter(result => result)
-    ).subscribe(() => {
-      this.store.dispatch(MessagesActions.deleteAllMessagesRequest());
-    });
   }
 }

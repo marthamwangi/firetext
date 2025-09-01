@@ -2,7 +2,6 @@ import { inject, Injectable } from "@angular/core";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { MessagesService } from "../../messages/messages.service";
 import { catchError, concatMap, map, tap } from "rxjs/operators";
-import { addDoc, collection, Firestore } from "@angular/fire/firestore";
 import { MessagesActions } from "../action-types";
 import { LoadingService } from "../../shared/components/loading/loading.service";
 import { from, of } from "rxjs";
@@ -14,7 +13,6 @@ import { from, of } from "rxjs";
   export class MessagesEffects {
     private actions$ = inject(Actions);
     private messagesService = inject(MessagesService);
-    private firestore = inject(Firestore);
     private loading = inject(LoadingService);
 
   addMessage$ = createEffect(() => {
